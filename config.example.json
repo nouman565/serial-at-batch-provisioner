@@ -1,0 +1,54 @@
+{
+  "serial": {
+    "baud_rate": 115200,
+    "line_ending": "\r\n",
+    "dtr": true,
+    "rts": true,
+    "rtscts": false,
+    "dsrdtr": false
+  },
+  "timing": {
+    "command_timeout": 5.0,
+    "info_query_timeout": 2.0,
+    "post_connect_delay": 1.0,
+    "inter_command_delay": 0.25,
+    "poll_interval": 0.4
+  },
+  "port_filter": {
+    "ignore_keywords": ["bluetooth", "bthenum"],
+    "description_contains": ""
+  },
+  "identity": {
+    "imei_commands": ["AT+GSN", "AT+CGSN"],
+    "sn_commands": ["AT+CGSN=0"]
+  },
+  "logging": {
+    "excel_file": "provisioning_log.xlsx",
+    "csv_file": "provisioning_log.csv"
+  },
+  "audio_feedback": true,
+  "commands": [
+    {
+      "command": "ATI",
+      "check": "contains",
+      "expected": "YOUR_EXPECTED_FIRMWARE_VERSION"
+    },
+    {
+      "command": "AT+MQTTCFG=DOMAIN,mqtt.example.com",
+      "check": "ok_word"
+    },
+    {
+      "command": "AT+MQTTCFG=PORT,1883",
+      "check": "ok_word"
+    },
+    {
+      "command": "AT+MQTTCFG=USER,your_username",
+      "check": "ok_word"
+    },
+    {
+      "command": "AT+MQTTCFG=PASS,your_password",
+      "display": "AT+MQTTCFG=PASS,********",
+      "check": "ok_word"
+    }
+  ]
+}

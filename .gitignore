@@ -1,0 +1,12 @@
+# Never commit real credentials, configs, or device logs
+config.json
+*.xlsx
+*.csv
+*.log
+.env
+
+# Python cache / virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
